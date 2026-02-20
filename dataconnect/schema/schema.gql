@@ -1,0 +1,47 @@
+type User @table {
+  username: String!
+  email: String!
+  createdAt: Timestamp!
+  avatarUrl: String
+  lastLogin: Timestamp
+}
+
+type Module @table {
+  title: String!
+  description: String!
+  difficultyLevel: String!
+  createdAt: Timestamp!
+  estimatedCompletionTime: Int
+  imageUrl: String
+}
+
+type Question @table {
+  questionText: String!
+  answerOptions: [String]!
+  correctAnswer: String!
+  questionType: String!
+  module: Module
+}
+
+type UserModuleProgress @table {
+  status: String!
+  createdAt: Timestamp!
+  updatedAt: Timestamp!
+  score: Int
+  completionDate: Timestamp
+  user: User
+  module: Module
+}
+
+type Badge @table {
+  name: String!
+  description: String!
+  imageUrl: String!
+  createdAt: Timestamp!
+}
+
+type UserBadge @table {
+  earnedAt: Timestamp!
+  user: User
+  badge: Badge
+}

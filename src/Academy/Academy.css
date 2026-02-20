@@ -1,0 +1,265 @@
+.Academy {
+    width: 100%;
+    min-height: 100vh;
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* --- HEADER --- */
+.academy-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 1.5rem;
+}
+
+.academy-header h1 {
+    font-size: 2.5rem;
+    color: #fff;
+    margin: 0;
+    letter-spacing: 2px;
+}
+
+.academy-header p {
+    color: #888;
+    font-family: monospace;
+    letter-spacing: 1px;
+    margin-top: 5px;
+}
+
+.academy-badge {
+    background: rgba(0, 255, 136, 0.1);
+    color: #00ff88;
+    border: 1px solid #00ff88;
+    padding: 5px 10px;
+    font-size: 0.8rem;
+    font-family: monospace;
+    letter-spacing: 2px;
+}
+
+/* --- TABS NAVIGATION --- */
+.academy-tabs {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+
+.tab-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #aaa;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-family: monospace;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    transition: all 0.3s;
+    border-radius: 4px;
+}
+
+.tab-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+}
+
+.tab-btn.active {
+    background: rgba(118, 75, 162, 0.2);
+    border-color: #764ba2;
+    color: #fff;
+    box-shadow: 0 0 15px rgba(118, 75, 162, 0.3);
+}
+
+/* --- GRID LAYOUT --- */
+.academy-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.topic-card {
+    background: rgba(20, 20, 25, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    position: relative;
+    overflow: hidden;
+}
+
+.topic-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    background: rgba(30, 30, 35, 0.9);
+}
+
+.card-icon-area {
+    margin-bottom: 1rem;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+}
+
+.coin-logo { width: 40px; height: 40px; }
+.emoji-icon { font-size: 2.5rem; }
+
+.card-info h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    color: #fff;
+}
+
+.card-info .subtitle {
+    font-size: 0.8rem;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.read-more-btn {
+    margin-top: 1.5rem;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    padding: 6px 12px;
+    font-size: 0.7rem;
+    cursor: pointer;
+    align-self: flex-end;
+    border-radius: 4px;
+}
+
+.read-more-btn:hover {
+    background: #fff;
+    color: #000;
+}
+
+/* --- READING MODAL (OVERLAY) --- */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(5px);
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.3s ease;
+}
+
+.reading-panel {
+    width: 90%;
+    max-width: 600px;
+    background: #1a1a20;
+    border: 1px solid #333;
+    border-radius: 8px;
+    box-shadow: 0 0 50px rgba(0,0,0,0.8);
+    overflow: hidden;
+    animation: slideUp 0.4s ease;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem;
+    background: rgba(0,0,0,0.3);
+    border-bottom: 3px solid #764ba2; /* Default fallback color */
+}
+
+.panel-header h2 { margin: 0; color: #fff; font-size: 1.5rem; }
+
+.close-btn {
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.panel-content { padding: 2rem; }
+
+.panel-meta { margin-bottom: 1.5rem; }
+.meta-tag {
+    font-family: monospace;
+    font-weight: bold;
+    font-size: 0.9rem;
+    border: 1px solid currentColor;
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+.main-text {
+    line-height: 1.8;
+    color: #ddd;
+    font-size: 1.05rem;
+    margin-bottom: 2rem;
+}
+
+.external-uplink {
+    display: inline-block;
+    background: var(--text-highlight);
+    color: #000;
+    padding: 10px 20px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 4px;
+    transition: all 0.2s;
+}
+
+.external-uplink:hover {
+    background: #fff;
+    box-shadow: 0 0 15px var(--text-highlight);
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+/* =========================================
+   MOBILE RESPONSIVENESS (Add to end of file)
+   ========================================= */
+@media (max-width: 768px) {
+    .Academy {
+        padding: 1rem;
+    }
+
+    /* סידור הכותרת */
+    .academy-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .academy-header h1 {
+        font-size: 1.8rem;
+    }
+
+    /* סידור הטאבים שייראו יפה גם במסך צר */
+    .academy-tabs {
+        justify-content: center;
+        width: 100%;
+    }
+
+    .tab-btn {
+        flex: 1; /* כל כפתור ייקח מקום שווה */
+        text-align: center;
+        padding: 8px;
+        font-size: 0.8rem;
+    }
+
+    /* חלון הקריאה יתפוס את כל המסך */
+    .reading-panel {
+        width: 100%;
+        height: 100%;
+        border-radius: 0;
+        max-width: none;
+    }
+}

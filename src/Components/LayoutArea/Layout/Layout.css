@@ -1,0 +1,42 @@
+.Layout {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Container for Routing (Dashboard/Pages) */
+.layout-content {
+    /* 1. Desktop Default */
+    
+    /* Push content down below fixed Header (70px) */
+    padding-top: 90px; 
+    
+    /* Push content right of fixed Sidebar (240px) */
+    padding-left: 260px; 
+    
+    padding-right: 20px;
+    padding-bottom: 20px;
+
+    /* Ensure full height coverage */
+    min-height: 100vh;
+    width: 100%;
+    
+    box-sizing: border-box; /* חשוב כדי שה-padding לא ירחיב את המסך */
+    transition: padding 0.3s ease-in-out;
+}
+
+/* 2. Mobile Responsive Adjustment (< 768px) */
+@media (max-width: 768px) {
+    .layout-content {
+        /* Sidebar is gone (moved to bottom), so remove left padding */
+        padding-left: 1rem; 
+        padding-right: 1rem;
+        
+        /* Header is still there */
+        padding-top: 80px;
+
+        /* Add padding at bottom so content isn't hidden behind Bottom Menu */
+        padding-bottom: 90px; 
+    }
+}

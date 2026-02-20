@@ -1,0 +1,26 @@
+mutation CreateNewUser($email: String!, $username: String!) @auth(level: USER) {
+  user_insert(data: {email: $email, username: $username, createdAt_expr: "request.time"})
+}
+
+query GetModule @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public") {
+  modules {
+    id
+    title
+    description
+  }
+}
+
+mutation UpdateUserAvatar($avatarUrl: String!) @auth(level: USER) {
+  user_update(key: {id_expr: "auth.uid"}, data: {avatarUrl: $avatarUrl})
+}
+
+query ListUserBadges @auth(level: USER) {
+  userBadges(where: {userId: {eq_expr: "auth.uid"}}) {
+    badge {
+      name
+      description
+      imageUrl
+    }
+    earnedAt
+  }
+}

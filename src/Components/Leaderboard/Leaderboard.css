@@ -1,0 +1,135 @@
+/* Leaderboard Page Layout */
+.Leaderboard {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 2rem;
+    padding-top: 6rem; /* Space for fixed header */
+    box-sizing: border-box;
+}
+
+.leaderboard-container {
+    width: 100%;
+    max-width: 900px;
+    background: rgba(10, 15, 20, 0.9);
+    border: 1px solid rgba(0, 255, 136, 0.2);
+    border-radius: 12px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+}
+
+/* Header Styles */
+.lb-header {
+    text-align: center;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 1rem;
+}
+
+.lb-header h2 {
+    color: #ffd700;
+    letter-spacing: 4px;
+    margin: 0;
+    text-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+}
+
+.lb-header p {
+    color: #00ff88;
+    font-family: monospace;
+    font-size: 0.9rem;
+    margin-top: 10px;
+}
+
+/* List & Grid */
+.leaders-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.list-header {
+    display: grid;
+    grid-template-columns: 0.5fr 2fr 1fr 1fr;
+    padding: 10px 15px;
+    color: #888;
+    font-size: 0.8rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    border-bottom: 1px dashed rgba(255,255,255,0.1);
+}
+
+.leader-row {
+    display: grid;
+    grid-template-columns: 0.5fr 2fr 1fr 1fr;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 12px 15px;
+    border-radius: 8px;
+    transition: transform 0.2s, background 0.2s;
+    border: 1px solid transparent;
+}
+
+.leader-row:hover {
+    transform: scale(1.01);
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Top 3 Ranks Highlighting */
+.rank-1 { border: 1px solid #ffd700; background: linear-gradient(90deg, rgba(255, 215, 0, 0.15), transparent); }
+.rank-2 { border: 1px solid #c0c0c0; background: linear-gradient(90deg, rgba(192, 192, 192, 0.1), transparent); }
+.rank-3 { border: 1px solid #cd7f32; background: linear-gradient(90deg, rgba(205, 127, 50, 0.1), transparent); }
+
+.col-rank { font-size: 1.2rem; font-weight: bold; }
+
+.col-player {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.player-avatar {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    border: 2px solid #333;
+    object-fit: cover;
+}
+
+.player-name {
+    font-weight: bold;
+    color: #fff;
+}
+
+.col-level {
+    font-family: monospace;
+    color: #00c6ff;
+}
+
+.col-networth {
+    color: #ffd700;
+    font-family: monospace;
+    font-weight: bold;
+}
+
+.loading-spinner {
+    text-align: center;
+    padding: 3rem;
+    color: #00ff88;
+    font-family: monospace;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink { 50% { opacity: 0.5; } }
+
+/* Mobile Support */
+@media (max-width: 600px) {
+    .leader-row, .list-header {
+        grid-template-columns: 0.5fr 3fr 1fr; /* Remove one column space */
+        font-size: 0.8rem;
+    }
+    .mobile-hide { display: none; } /* Hide Net Worth on very small screens */
+    .leaderboard-container { padding: 1rem; }
+}

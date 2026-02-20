@@ -1,0 +1,163 @@
+/* =========================================
+   GLOBAL RESET & VARIABLES
+   ========================================= */
+
+:root {
+  /* Color Palette - Luxury Dark Theme */
+  --bg-deep: #050505;
+  --bg-panel: rgba(20, 20, 25, 0.85); /* קצת יותר כהה לקריאות טובה */
+  --bg-card: rgba(255, 255, 255, 0.03);
+  
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, #ffd700 0%, #ffaa00 100%); /* Gold Luxury */
+  --gradient-accent: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%); /* Cyber Blue */
+  --gradient-glow: radial-gradient(circle at center, rgba(118, 75, 162, 0.4) 0%, transparent 70%);
+
+  /* Text Colors */
+  --text-main: #ffffff;
+  --text-muted: #8b9bb4;
+  --text-highlight: #ffd700; /* Gold */
+
+  /* Borders & Effects */
+  --glass-border: 1px solid rgba(255, 255, 255, 0.1);
+  --shadow-glow: 0 0 20px rgba(118, 75, 162, 0.3);
+  --shadow-card: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  
+  /* Transitions */
+  --transition-fast: 0.2s ease;
+}
+
+/* =========================================
+   CORE BODY SETTINGS
+   ========================================= */
+
+body {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  place-items: center;
+  min-width: 320px;
+  min-height: 100vh;
+  
+  /* Background */
+  background-color: var(--bg-deep);
+  background-image: radial-gradient(circle at 50% 50%, #1a1a2e 0%, #000000 100%);
+  background-attachment: fixed; /* חשוב למובייל - הרקע נשאר קבוע בגלילה */
+  background-size: cover;
+  
+  /* Typography */
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+  color: var(--text-main);
+  
+  /* Mobile Optimization Critical Rules */
+  overflow-x: hidden; /* מונע גלילה לצדדים */
+  touch-action: manipulation; /* משפר תגובה ללחיצות במסך מגע */
+  -webkit-tap-highlight-color: transparent; /* מבטל ריבוע כחול בלחיצה באייפון */
+  user-select: none; /* מונע סימון טקסט בטעות בזמן משחק */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* =========================================
+   TYPOGRAPHY DEFAULTS
+   ========================================= */
+
+h1, h2, h3 {
+  line-height: 1.1;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+h1 {
+  font-size: 3.2em;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent; /* טקסט זהב יוקרתי */
+}
+
+p {
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+/* =========================================
+   SCROLLBAR CUSTOMIZATION (Chrome/Safari)
+   ========================================= */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 4px;
+  border: 1px solid #000;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* =========================================
+   GENERIC INTERACTIVE ELEMENTS
+   ========================================= */
+
+button {
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+  outline: none;
+}
+
+button:active {
+  transform: scale(0.98); /* אפקט לחיצה קטן לכל הכפתורים */
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: var(--transition-fast);
+}
+
+/* Selection Highlight - Gold theme */
+::selection {
+  background: rgba(212, 175, 55, 0.3);
+  color: white;
+}
+
+/* =========================================
+   GLOBAL ANIMATIONS
+   ========================================= */
+
+/* Fade in animation for page loads */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================
+   TV & LARGE SCREENS OPTIMIZATION
+   ========================================= */
+@media (min-width: 1920px) {
+  :root {
+    font-size: 18px; /* הגדלת טקסט לטלוויזיות 4K */
+  }
+  
+  .dashboard-container {
+    max-width: 1600px;
+    margin: 0 auto;
+  }
+}

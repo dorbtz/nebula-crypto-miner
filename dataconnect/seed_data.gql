@@ -1,0 +1,57 @@
+mutation SeedDatabase @transaction @auth(level: NO_ACCESS) {
+  badge_insertMany(data: [
+    {
+      name: "Beginner",
+      description: "Awarded for completing the first module.",
+      imageUrl: "https://example.com/beginner.png",
+      createdAt: "2024-01-01T00:00:00Z"
+    },
+    {
+      name: "Intermediate",
+      description: "Awarded for completing 5 modules.",
+      imageUrl: "https://example.com/intermediate.png",
+      createdAt: "2024-01-01T00:00:00Z"
+    },
+    {
+      name: "Advanced",
+      description: "Awarded for completing all modules.",
+      imageUrl: "https://example.com/advanced.png",
+      createdAt: "2024-01-01T00:00:00Z"
+    }
+  ])
+  module_insertMany(data: [
+    {
+      title: "Introduction to Crypto",
+      description: "Learn the basics of cryptocurrency.",
+      difficultyLevel: "Beginner",
+      estimatedCompletionTime: 60,
+      createdAt: "2024-01-01T00:00:00Z"
+    },
+    {
+      title: "Blockchain Technology",
+      description: "Explore the technology behind blockchain.",
+      difficultyLevel: "Intermediate",
+      estimatedCompletionTime: 120,
+      createdAt: "2024-01-01T00:00:00Z"
+    },
+    {
+      title: "Smart Contracts",
+      description: "Discover how smart contracts work.",
+      difficultyLevel: "Advanced",
+      estimatedCompletionTime: 180,
+      createdAt: "2024-01-01T00:00:00Z"
+    }
+  ])
+  user_insertMany(data: [
+    {
+      username: "johndoe",
+      email: "john.doe@example.com",
+      createdAt: "2024-01-01T00:00:00Z"
+    },
+    {
+      username: "janedoe",
+      email: "jane.doe@example.com",
+      createdAt: "2024-01-01T00:00:00Z"
+    }
+  ])
+}
